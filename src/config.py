@@ -53,6 +53,7 @@ EXP3_NOISE_WIDTH = 5.0  # std of the Gaussian envelope of the noise in log y (no
 EXP3_NOISE_BAND = (0.0, 40.0)  # frequency band of the random noise (not specified)
 EXP3_NOISE_REPEATS = 5  # random noise draws per level (not specified)
 EXP3_HF_FREQUENCIES = (2.0, 4.0, 6.0, 8.0, 10.0, 12.0)  # frequencies xi_0 of the instability demo (not specified)
+EXP3_HF_WIDTH_XI = 0.5  # std in xi of the spectral bump of the high-frequency noise (not specified)
 EXP3_NO_SOLUTION_CUTOFFS = (5.0, 10.0, 15.0, 20.0, 25.0)  # frequency cut-offs of the non-existence demo (not specified)
 EXP3_MC_SAMPLES = 2_000_000  # Monte Carlo sample size for phi_theta (not specified)
 EXP3_FUNCTIONAL_PERTURBATIONS = 20  # candidates in the Tikhonov minimiser check (not specified)

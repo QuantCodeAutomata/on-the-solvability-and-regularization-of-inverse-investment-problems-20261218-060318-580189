@@ -17,6 +17,8 @@ def _default(obj):
         return obj.item()
     if isinstance(obj, (np.bool_,)):
         return bool(obj)
+    if isinstance(obj, np.ndarray):
+        return obj.tolist()
     if isinstance(obj, complex):
         return {"re": obj.real, "im": obj.imag}
     raise TypeError(f"cannot serialise {type(obj)}")
