@@ -1,0 +1,8 @@
+eps,I_strictly_decreasing,J_theta_prime_strictly_decreasing,J_theta_double_prime_strictly_decreasing,tau2_over_tau1_theta_prime,tau2_over_tau1_theta_double_prime
+0.05,True,True,True,0.10706553504001515,0.02878986181063332
+0.1,True,True,True,0.2141310700800303,0.05757972362126664
+0.2,True,True,True,0.4282621401600606,0.11515944724253328
+0.3,True,True,True,0.6423932102400902,0.17273917086380122
+0.4,True,True,True,0.8565242803201212,0.23031889448506657
+0.6,True,False,True,1.2847864204801804,0.34547834172760244
+1.0,True,False,True,2.1413107008003074,0.5757972362126631
