@@ -24,11 +24,11 @@ def moment_function_check(kernel: BlackScholesKernel, theta: float, rng: np.rand
     quad = np.array([np.sum(pi * z ** (1.0 - theta + 1j * x)) for x in xi])
     samples = np.exp(-kernel.lam * rng.standard_normal(C.EXP3_MC_SAMPLES) - kernel.lam ** 2 / 2.0)
     mc = np.array([np.mean(samples ** (1.0 - theta + 1j * x)) for x in xi])
-    grid = np.linspace(0.0, 60.0, 6001)
+    grid = np.linspace(0.0, 30.0, 3001)
     abs_phi = np.abs(phi_theta(kernel, theta, grid))
     return {"xi": xi, "max_rel_err_quadrature": float(np.max(np.abs(quad - closed) / np.abs(closed))),
             "max_abs_err_monte_carlo": float(np.max(np.abs(mc - closed))),
-            "abs_phi_at_xi": {str(float(x)): float(a) for x, a in zip(grid[[0, 600, 1200, 3000, 6000]], abs_phi[[0, 600, 1200, 3000, 6000]])},
+            "abs_phi_at_xi": {str(float(x)): float(a) for x, a in zip(grid[[0, 300, 600, 1500, 3000]], abs_phi[[0, 300, 600, 1500, 3000]])},
             "E_Z_pow_1_minus_theta": float(kernel.moment(1.0 - theta)),
             "max_abs_err_log_modulus_vs_formula": float(np.max(np.abs(
                 np.log(np.abs(kernel.moment(1.0 - theta + 1j * grid))) - (np.log(kernel.moment(1.0 - theta)) - kernel.lam ** 2 * grid ** 2 / 2.0))))}
@@ -81,7 +81,7 @@ def no_solution_demo(kernel, theta: float, gt: dict) -> list[dict]:
         keep = (np.abs(xi) <= cutoff) & gt["resolved"]
         rows.append({"cutoff": cutoff, "norm_h_L_theta": tf.l_theta_norm_spectral(F_h, dxi),
                      "picard_integral_up_to_cutoff": conditions.picard_integral(F_h[keep], gt["phi"][keep], dxi),
-                     "norm_J2_candidate_up_to_cutoff": tf.l_theta_norm_spectral((F_h / gt["phi"])[keep], dxi)})
+                     "norm_J2_candidate_up_to_cutoff": tf.l_theta_norm_spectral(F_h[keep] / gt["phi"][keep], dxi)})
     return rows
 
 

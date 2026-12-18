@@ -68,7 +68,7 @@ EXP4_J2_VARIANCE = 2.0  # variance of the Gaussian envelope of the tilted J2 in 
 EXP4_J2_MODULATION = 0.5  # amplitude of the sin modulation of J2 (not specified)
 EXP4_BAD_AMPLITUDE = 0.01  # constant c of the Picard-violating datum F I2' = c phi (1+xi^2)^(-1/4) (not specified)
 EXP4_BAD_CUTOFFS = (10.0, 20.0, 40.0, 80.0, 160.0, 320.0)  # frequency cut-offs for the divergence demo (not specified)
-EXP4_SCALE_UP = (1.0, 5.0, 20.0, 50.0, 100.0)  # multipliers of I2 for the tau_2 > tau_1 case (not specified)
+EXP4_SCALE_UP = (1.0, 20.0, 50.0, 100.0, 1000.0, 1e4, 3e4, 1e5, 1e6)  # multipliers of I2 for the tau_2 > tau_1 case (not specified)
 EXP4_GRID_SIZES = (2 ** 13, 2 ** 14, 2 ** 15)  # grid resolutions for the uniqueness check (not specified)
 EXP4_PADDINGS = (1.0, 2.0)  # zero-padding factors of the grid half-width (not specified)
 EXP4_MC_SAMPLES = 4_000_000  # Monte Carlo sample size for E[Z J(yZ)] (not specified)
